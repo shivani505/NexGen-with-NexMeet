@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ cfg.title if cfg else 'Live class' }}</title>
+<link rel="icon" href="{{ url_for('static', filename='favicon/favicon-32x32.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/nexmeet.css') }}">
+<style>
+  html,body{height:100%;margin:0;background:#0b1424;color:#e8eefb;font:15px/1.5 'Inter','Segoe UI',system-ui,sans-serif}
+  #meet{height:100%}
+  .nm-embed-msg{height:100%;display:grid;place-items:center;text-align:center;padding:24px}
+  .nm-embed-msg h1{font-size:20px;margin:0 0 6px}
+  .nm-embed-msg p{margin:0;color:#8fa3c4}
+</style>
+</head>
+<body>
+{% if error %}
+  <div class="nm-embed-msg"><div><h1>This class link can't be used</h1><p>{{ error }}</p></div></div>
+{% else %}
+  <div id="meet"></div>
+  <script src="{{ url_for('static', filename='vendor/livekit-client.umd.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/nexmeet.js') }}"></script>
+  <script>
+    const cfg = {{ cfg|tojson }};
+    // Tell the embedding page what is happening (it listens with NexMeetEmbed.mount(...).on(...))
+    function notify(event, extra) { try { window.parent.postMessage(Object.assign({source: 'nexmeet', event: event}, extra || {}), '*'); } catch (e) {} }
+    const meet = new NexMeet({parent: document.getElementById('meet'), tokenUrl: cfg.tokenUrl, tokenBody: cfg.tokenBody,
+      title: cfg.title, name: '', lockName: false, host: false, startAudioMuted: true});
+    meet.addEventListener('videoConferenceJoined', d => notify('joined', {name: d.displayName}));
+    meet.addEventListener('videoConferenceLeft', () => notify('left'));
+    meet.addEventListener('errorOccurred', d => notify('error', {message: d.message}));
+    notify('ready');
+  </script>
+{% endif %}
+</body>
+</html>

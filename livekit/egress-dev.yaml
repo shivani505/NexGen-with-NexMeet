@@ -1,0 +1,7 @@
+# Egress for LOCAL DEVELOPMENT: runs in Docker, talks to the native livekit-server on your PC.
+log_level: info
+api_key: devkey
+api_secret: secret
+ws_url: ws://host.docker.internal:7880
+redis:
+  address: host.docker.internal:6379

@@ -1,0 +1,26 @@
+# LiveKit server - PRODUCTION (Linux VPS, docker compose with host networking)
+# Replace the key/secret (openssl rand -hex 16  /  openssl rand -hex 32) and the webhook URL.
+port: 7880
+log_level: info
+rtc:
+  tcp_port: 7881            # TCP fallback for networks that block UDP
+  port_range_start: 50000   # media (UDP). Open this range in your firewall.
+  port_range_end: 51000
+  use_external_ip: true
+redis:
+  address: localhost:6379
+keys:
+  CHANGE_ME_API_KEY: CHANGE_ME_API_SECRET_AT_LEAST_32_CHARS
+webhook:
+  api_key: CHANGE_ME_API_KEY
+  urls:
+    - https://lms.example.com/api/livekit/webhook
+# Built-in TURN lets students behind strict firewalls/college networks connect.
+# Needs a domain + TLS certificate; see livekit/README.md "TURN".
+# turn:
+#   enabled: true
+#   domain: turn.example.com
+#   tls_port: 5349
+#   udp_port: 3478
+#   cert_file: /certs/fullchain.pem
+#   key_file: /certs/privkey.pem

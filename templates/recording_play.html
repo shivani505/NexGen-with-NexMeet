@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Recording{% endblock %}
+{% block page_title %}Class Recording{% endblock %}
+{% block page_crumb %}{{ live_session.topic }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h3><i class="fa-solid fa-circle-play"></i> {{ live_session.topic }}</h3>
+      <div class="cell-muted">{{ live_session.date }} · {{ live_session.time }} · {{ live_session.duration }}</div>
+    </div>
+    <a class="btn btn-outline" href="{{ url_for('recordings_page') }}"><i class="fa-solid fa-arrow-left"></i> All Recordings</a>
+  </div>
+  <video id="recPlayer" controls preload="metadata" playsinline style="width:100%;max-height:72vh;background:#000;border-radius:12px"
+         src="{{ url_for('meet_recording_file', session_id=live_session.id, part_index=current) }}"></video>
+  {% if parts|length > 1 %}
+  <div class="page-actions" style="margin-top:14px;justify-content:flex-start;gap:10px;flex-wrap:wrap">
+    <span class="cell-muted">This class was recorded in {{ parts|length }} parts:</span>
+    {% for p in parts %}
+    <a class="btn btn-sm {{ 'btn-primary' if loop.index0 == current else 'btn-outline' }}" href="{{ url_for('meet_recording_play', session_id=live_session.id, part=loop.index0) }}">Part {{ loop.index }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

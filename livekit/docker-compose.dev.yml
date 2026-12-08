@@ -1,0 +1,17 @@
+# LOCAL DEVELOPMENT (Windows / macOS with Docker Desktop): only Redis + the recorder run in Docker.
+# The LiveKit server itself runs natively:  livekit-server --config livekit-dev.yaml
+#   docker compose -f docker-compose.dev.yml up -d
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  egress:
+    image: livekit/egress:latest
+    cap_add: [SYS_ADMIN]
+    environment:
+      - EGRESS_CONFIG_FILE=/etc/egress.yaml
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ./egress-dev.yaml:/etc/egress.yaml:ro
+      - ../recordings:/out
+    depends_on: [redis]

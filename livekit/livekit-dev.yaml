@@ -1,0 +1,13 @@
+# LiveKit server - LOCAL DEVELOPMENT (run natively: livekit-server --config livekit-dev.yaml)
+port: 7880
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  use_external_ip: false
+
+keys:
+  devkey: 8fff34c2696b409a02598f4eee3e8c074e80c721f70dbdb9
+webhook:
+  api_key: devkey
+  urls:
+    - http://localhost:5000/api/livekit/webhook
